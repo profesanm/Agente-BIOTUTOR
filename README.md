@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35756813/README.md)
 # BioTutor — Expectimax
 Tutor de integración de sistemas fisiológicos. Agente basado en modelo y utilidad, con metas pedagógicas. Python 3.14; Flask 3.1.2. El estudiante real no fue evaluado: los experimentos usan un simulador sintético.
 

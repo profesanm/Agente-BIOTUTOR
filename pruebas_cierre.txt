@@ -1,0 +1,37 @@
+test_accion_valida (test_expectimax.ExpectimaxTests.test_accion_valida) ... ok
+test_probabilidades (test_expectimax.ExpectimaxTests.test_probabilidades) ... ok
+test_profundidad (test_expectimax.ExpectimaxTests.test_profundidad) ... ok
+test_reproducible (test_expectimax.ExpectimaxTests.test_reproducible) ... ok
+test_terminal (test_expectimax.ExpectimaxTests.test_terminal) ... ok
+test_utilidad (test_expectimax.ExpectimaxTests.test_utilidad) ... ok
+test_agotamiento (test_motor.MotorTests.test_agotamiento) ... ok
+test_banco (test_motor.MotorTests.test_banco) ... ok
+test_errores_no_borrados (test_motor.MotorTests.test_errores_no_borrados) ... ok
+test_inmutable (test_motor.MotorTests.test_inmutable) ... ok
+test_invalida (test_motor.MotorTests.test_invalida) ... ok
+test_meta (test_motor.MotorTests.test_meta) ... ok
+test_prerrequisito (test_motor.MotorTests.test_prerrequisito) ... ok
+test_presupuesto (test_motor.MotorTests.test_presupuesto) ... ok
+test_primer_acierto (test_motor.MotorTests.test_primer_acierto) ... ok
+test_puntaje_intentos (test_motor.MotorTests.test_puntaje_intentos) ... ok
+test_ramas (test_motor.MotorTests.test_ramas) ... ok
+test_reevaluacion (test_motor.MotorTests.test_reevaluacion) ... ok
+test_reproducible (test_motor.MotorTests.test_reproducible) ... ok
+test_ruta_alternativa (test_motor.MotorTests.test_ruta_alternativa) ... ok
+test_error_persistente (test_seguridad.Seguridad.test_error_persistente) ... ok
+test_estados_independientes (test_seguridad.Seguridad.test_estados_independientes) ... ok
+test_indice_invalido (test_seguridad.Seguridad.test_indice_invalido) ... ok
+test_letra_invalida (test_seguridad.Seguridad.test_letra_invalida) ... ok
+test_letra_vacia (test_seguridad.Seguridad.test_letra_vacia) ... ok
+test_meta_terminal (test_seguridad.Seguridad.test_meta_terminal) ... ok
+test_nodo_invalido (test_seguridad.Seguridad.test_nodo_invalido) ... ok
+test_presupuesto_cero (test_seguridad.Seguridad.test_presupuesto_cero) ... ok
+test_presupuesto_simulacion (test_seguridad.Seguridad.test_presupuesto_simulacion) ... ok
+test_profundidad_invalida (test_seguridad.Seguridad.test_profundidad_invalida) ... ok
+test_repeticion (test_seguridad.Seguridad.test_repeticion) ... ok
+test_tipo_invalido (test_seguridad.Seguridad.test_tipo_invalido) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.520s
+
+OK
