@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>BioTutor: Agente Racional Deliberativo</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+    background-color: #f4f7f6;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+        .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 680px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eef2f5; padding-bottom: 15px; margin-bottom: 20px; }
+        .score-badge { background: #e8f5e9; color: #2e7d32; font-weight: bold; padding: 8px 16px; border-radius: 20px; }
+        .streak-badge { background: #fff3e0; color: #e65100; font-weight: bold; padding: 8px 16px; border-radius: 20px; }
+        .agent-log { background: #1e1e1e; color: #4ec9b0; font-family: monospace; font-size: 0.85rem; padding: 12px; border-radius: 6px; margin-bottom: 20px; line-height: 1.4; border-left: 4px solid #007acc; }
+        .agent-title { color: #ce9178; font-weight: bold; margin-bottom: 4px; }
+        .question-text { font-size: 1.1rem; color: #2c3e50; font-weight: 600; margin-bottom: 20px; line-height: 1.5; }
+        .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+        .btn-option { background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 8px; padding: 14px; text-align: left; font-size: 0.95rem; cursor: pointer; transition: all 0.2s ease; }
+        .btn-option:hover { background: #e3f2fd; border-color: #2196f3; }
+        .hint-box { background-color: #fff8e1; border-left: 5px solid #ffb300; padding: 15px; border-radius: 4px; margin-top: 15px; display: none; }
+        .hint-title { font-weight: bold; color: #b78103; margin-bottom: 5px; }
+        .feedback { margin-top: 15px; font-weight: bold; text-align: center; }
+        .correct { color: #2e7d32; }
+        .incorrect { color: #c62828; }
+        .next-btn { background: #2196f3; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 15px; display: none; }
+        .final-screen { text-align: center; display: none; }
+        .medal-icon { font-size: 4rem; margin: 20px 0; }
+        /* ENCABEZADO PRINCIPAL DE BIOTUTOR */
+
+.biotutor-banner {
+    background: linear-gradient(135deg, #173b57, #245b78);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.biotutor-icon {
+    font-size: 2.8rem;
+    margin-bottom: 5px;
+}
+
+.biotutor-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 0 8px 0;
+}
+
+.biotutor-subtitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.biotutor-description {
+    font-size: 0.95rem;
+    color: #d5e8f3;
+    margin: 5px 0;
+}
+
+.biotutor-method {
+    font-size: 0.8rem;
+    color: #b8d5e7;
+    margin-top: 10px;
+}
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <!-- ENCABEZADO BIOTUTOR -->
+    <div class="biotutor-banner">
+        <div class="biotutor-icon">🧠</div>
+
+        <h1 class="biotutor-name">BioTutor</h1>
+
+        <p class="biotutor-subtitle">
+            Agente Racional Deliberativo
+        </p>
+
+        <p class="biotutor-description">
+            Tutor inteligente de fisiología humana
+        </p>
+
+        <p class="biotutor-method">
+            Planificación probabilística mediante Expectimax
+        </p>
+    </div>
+
+    <!-- INDICADORES DE LA SESIÓN -->
+    <div class="header">
+        <div>
+            <strong>
+                Interacción
+                <span id="q-num">1</span>/
+                <span id="q-total">24</span>
+            </strong>
+        </div>
+
+        <div class="streak-badge">
+            Dominados: <span id="streak-val">0</span>
+        </div>
+
+        <div class="score-badge">
+            ⭐ Puntos: <span id="score-val">0</span>
+        </div>
+    </div>
+
+    <!-- LOG DE DELIBERACIÓN EN TIEMPO REAL DEL AGENTE -->
+    <div class="agent-log">
+        <div class="agent-title">🧠 BIOTUTOR | DELIBERACIÓN EXPECTIMAX:</div>
+        <div id="agent-justification">Iniciando servidor...</div><details><summary>Detalles técnicos de Expectimax</summary><div id="technical"></div></details>
+    </div>
+    <details><summary>Estado interno del agente</summary><pre id="state" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+    <div id="question-area">
+        <div class="question-text" id="q-text">Cargando...</div>
+        <div class="options" id="options-container"></div>
+        <div class="feedback" id="feedback-msg"></div>
+
+        <div class="hint-box" id="hint-box">
+            <div class="hint-title" id="hint-level">💡 Pista Graduada</div>
+            <div id="hint-text"></div>
+        </div>
+
+        <button class="next-btn" id="next-btn" onclick="siguientePregunta()">Siguiente Pregunta ➡️</button>
+    </div>
+
+    <div class="final-screen" id="final-screen">
+        <h2>🎉 Resultado de la sesión BioTutor</h2>
+        <div class="medal-icon" id="medal-emoji">🥇</div>
+        <h3 id="medal-title"></h3><p id="final-status"></p>
+        <p>Puntaje final acumulado: <strong id="final-score">0</strong> / 600 puntos</p>
+        <button class="next-btn" style="display:block;" onclick="iniciar()">Jugar de Nuevo 🔄</button>
+    </div>
+</div>
+
+<script>
+let sid, token, pending, busy=false;
+const el=id=>document.getElementById(id);
+async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||'Error del servidor');return d;}
+function show(d){sid=d.sid;token=d.token;el('score-val').textContent=d.estado.puntaje;el('streak-val').textContent=d.estado.dominados.length;el('state').textContent=JSON.stringify(d.estado,null,2);el('agent-justification').textContent=d.justificacion;el('technical').textContent=d.detalle_tecnico;el('q-num').textContent=24-d.estado.presupuesto+(d.pregunta?1:0);el('q-total').textContent=24;el('feedback-msg').textContent='';el('next-btn').style.display='none';el('question-area').style.display=d.pregunta?'block':'none';el('final-screen').style.display=d.pregunta?'none':'block';if(!d.pregunta){const p=d.estado.puntaje;const r=p>=540?['🏆','Maestro de los sistemas fisiológicos']:p>=450?['🥇','Experto en fisiología']:p>=360?['🥈','Explorador avanzado']:p>=240?['🥉','Explorador en formación']:['🌱','Aprendiz de fisiología'];el('medal-title').textContent=r[1];el('medal-emoji').textContent=r[0];el('final-status').textContent=d.motivo==='meta'?'Meta alcanzada: seis conceptos dominados.':'Sesión incompleta: '+(6-d.estado.dominados.length)+' conceptos pendientes.';el('final-score').textContent=d.estado.puntaje;return;}el('q-num').textContent=25-d.estado.presupuesto;el('q-total').textContent=24;el('q-text').textContent=d.pregunta.id+' — '+d.pregunta.enunciado;el('hint-box').style.display=d.ayuda?'block':'none';el('hint-level').textContent=d.tipo;el('hint-text').textContent=d.ayuda;el('options-container').replaceChildren();for(const o of d.pregunta.opciones){const b=document.createElement('button');b.className='btn-option';b.textContent=o.letra+') '+o.texto;b.onclick=()=>enviarRespuesta(o.letra);el('options-container').append(b);}}
+async function iniciar(){if(busy)return;busy=true;try{show(await api('/api/iniciar',{}));}catch(e){el('agent-justification').textContent=e.message;}finally{busy=false;}}
+async function enviarRespuesta(letra){if(busy)return;busy=true;document.querySelectorAll('.btn-option').forEach(b=>b.disabled=true);try{pending=await api('/api/responder',{sid,token,letra});el('feedback-msg').textContent=pending.feedback+(pending.puntos_ganados?' +'+pending.puntos_ganados+' puntos.':'');el('score-val').textContent=pending.estado.puntaje;el('streak-val').textContent=pending.estado.dominados.length;el('feedback-msg').className='feedback '+(pending.correcta?'correct':'incorrect');el('next-btn').style.display='block';}catch(e){el('feedback-msg').textContent=e.message;document.querySelectorAll('.btn-option').forEach(b=>b.disabled=false);}finally{busy=false;}}
+function siguientePregunta(){if(pending){show(pending);pending=null;}} iniciar();
+</script></body></html>
